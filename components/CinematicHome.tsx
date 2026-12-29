@@ -11,68 +11,68 @@ import { formatFee, WORKSHOP } from "@/lib/workshop";
 const STEPS = [
   {
     kicker: "01",
-    title: "A measured result",
-    copy: "A carbon credit stands for one tonne of carbon dioxide equivalent that a project reduced or removed. The workshop explains that idea in plain language.",
+    title: "Set a baseline",
+    copy: "The project estimates what emissions or carbon storage would have looked like without it. That estimate becomes the point of comparison.",
   },
   {
     kicker: "02",
-    title: "Project measurement",
-    copy: "A project sets a baseline, measures the result, and keeps watching the work over time. A general green claim is not the same as a measured credit.",
+    title: "Measure and monitor",
+    copy: "Data is collected over time, such as tree growth or electricity generated, and compared with the baseline using an approved method.",
   },
   {
     kicker: "03",
-    title: "An independent check",
-    copy: "An independent review checks the measured result before a credit can be issued. The session walks through why that check matters.",
+    title: "Verify and issue",
+    copy: "An independent auditor checks the reported results. Once they are approved, credits are issued and recorded in a registry.",
   },
 ] as const;
 
 const AUDIENCE = [
   {
     title: "Businesses and MSME clusters",
-    copy: "Learn how a shared programme can be planned, measured, and reviewed before anyone treats a credit as ready to use.",
+    copy: "Explore how companies can join forces, pool their resources, and share the cost of taking part in a carbon project.",
   },
   {
     title: "Communities and local groups",
-    copy: "See how planting, restoration, and other local work can sit inside a project that is measured over time.",
+    copy: "Discover how caring for local land and ecosystems can attract outside support and create lasting value for residents.",
   },
   {
-    title: "Participants with one question",
-    copy: "Bring a question about credits, a cluster, or a local project. Registration keeps that question with your details.",
+    title: "Curious individuals",
+    copy: "Build a solid grounding in the subject, whether you are a student, a professional, or simply want to know more.",
   },
 ] as const;
 
 const PROJECTS = [
   {
-    title: "Planting",
+    title: "Tree planting",
     image: "/images/community-planting.jpg",
     alt: "Hands planting a young seedling in soil in daylight",
-    copy: "New plants store carbon as they grow.",
+    copy: "Growing trees absorb carbon dioxide and store it in wood, roots, and soil.",
   },
   {
     title: "Mangroves",
     image: "/images/mangroves.jpg",
     alt: "Mangrove forest and turquoise water in daylight",
-    copy: "Coastal restoration protects land and stores carbon.",
+    copy: "Restored coastal forests lock carbon into waterlogged ground and shelter shorelines.",
   },
   {
     title: "Wind power",
     image: "/images/wind-field.jpg",
     alt: "Wind turbines on open land under a blue sky",
-    copy: "Cleaner power reduces fossil-fuel use.",
+    copy: "Turbines supply electricity that can displace power from fossil fuels.",
   },
   {
-    title: "Shared projects",
-    image: "/images/wind-hills.jpg",
-    alt: "Wind turbines on a green hillside under a bright sky",
-    copy: "A cluster of firms can share one measured project.",
+    title: "Solar power",
+    image: "/images/solar-field.jpg",
+    alt: "Solar panels on a grassy field under a clear blue sky",
+    copy: "Panels turn sunlight into electricity without burning fuel.",
   },
 ] as const;
 
 const COVERED = [
-  "What a carbon credit represents",
-  "How a project baseline and result are measured",
-  "Why an independent check comes before a credit is issued",
-  "How shared MSME and community projects can be planned",
+  "Reduction or removal: preventing emissions versus pulling carbon out of the air",
+  "Additionality: whether the benefit would have happened anyway",
+  "Permanence: how long the stored carbon is likely to stay put",
+  "Double counting: making sure only one party claims each credit",
 ] as const;
 
 function PhotoFill({
@@ -144,7 +144,7 @@ export default function CinematicHome() {
             variants={HERO_STAGGER}
           >
             <motion.p className="cine-kicker" variants={HERO_ITEM}>
-              {WORKSHOP.name}
+              Climate education
             </motion.p>
             <motion.h1 className="cine-title" variants={HERO_ITEM}>
               {WORKSHOP.name}
@@ -153,10 +153,8 @@ export default function CinematicHome() {
               {WORKSHOP.supportingHeadline}
             </motion.p>
             <motion.p className="cine-body" variants={HERO_ITEM}>
-              A practical session for businesses, communities, and participants
-              who want clear carbon-credit knowledge. You will see what a credit
-              represents, how a project is measured, and why a check comes
-              before a credit can be used.
+              Understand where credits come from, what makes one trustworthy, and
+              how smaller organisations can take part.
             </motion.p>
             <motion.div className="cine-actions" variants={HERO_ITEM}>
               <PressableLink href="#register" className="btn-cine">
@@ -182,10 +180,9 @@ export default function CinematicHome() {
               <p className="cine-fact-copy">{WORKSHOP.dateNote}</p>
             </div>
             <div>
-              <p className="cine-kicker">Registration</p>
+              <p className="cine-kicker">Open to</p>
               <p className="cine-fact-copy">
-                Your details are saved first. Checkout starts only after that
-                save.
+                Businesses, local groups, and curious learners.
               </p>
             </div>
           </motion.div>
@@ -204,9 +201,7 @@ export default function CinematicHome() {
             <h2 className="cine-heading">Warming is already shaping the land</h2>
             <p className="cine-lead">
               Heat-trapping gases keep building in the air. Weather, water, and
-              livelihoods feel that pressure. This workshop does not stop that
-              process on its own. It gives people a clear way to understand
-              measured climate work.
+              livelihoods feel that pressure. Cutting emissions now helps limit how far temperatures rise.
             </p>
           </Reveal>
         </div>
@@ -226,12 +221,12 @@ export default function CinematicHome() {
             </div>
           </Reveal>
           <Reveal delay={100}>
-            <p className="cine-kicker">Measured work</p>
-            <h2 className="cine-heading">A project is more than a green claim</h2>
+            <p className="cine-kicker">The purpose</p>
+            <h2 className="cine-heading">Why carbon credits exist</h2>
             <p className="cine-body">
-              Shared climate work needs a baseline, a measured result, and a
-              record that can be checked. The session walks through that path
-              without treating a general environmental statement as a credit.
+              Selling credits gives climate projects another source of income. For
+              buyers, credits are a way to support emission cuts or carbon removal
+              beyond their own operations.
             </p>
           </Reveal>
         </div>
@@ -247,12 +242,11 @@ export default function CinematicHome() {
         <div className="cine-shade" />
         <div className="cine-chapter-copy">
           <Reveal>
-            <p className="cine-kicker">The workshop</p>
-            <h2 className="cine-heading">Learn how carbon credits work</h2>
+            <p className="cine-kicker">The goal</p>
+            <h2 className="cine-heading">From confusion to confidence</h2>
             <p className="cine-lead">
-              The session is a practical introduction for people who want to
-              follow a project from the first measurement to an independent
-              check.
+              Carbon markets can feel full of jargon. The aim is to help you read a
+              climate claim with a critical eye and know which questions to ask.
             </p>
           </Reveal>
         </div>
@@ -264,9 +258,9 @@ export default function CinematicHome() {
             <p className="cine-kicker">How it works</p>
             <h2 className="cine-heading">Three steps behind a carbon credit</h2>
             <p className="cine-body">
-              The workshop follows the path from a measured result to an
-              independent check. Each step is explained without treating a
-              general green claim as a credit.
+              One carbon credit represents one tonne of carbon dioxide equivalent
+              that has been reduced or removed. Here is how that tonne becomes a
+              credit.
             </p>
           </Reveal>
           <div className="cine-grid cine-grid-3">
@@ -287,10 +281,10 @@ export default function CinematicHome() {
         <div className="cine-panel-inner">
           <Reveal>
             <p className="cine-kicker">Who it is for</p>
-            <h2 className="cine-heading">A clear introduction to the subject</h2>
+            <h2 className="cine-heading">Something for every participant</h2>
             <p className="cine-body">
-              The session is for people who want to understand carbon credits
-              and shared climate projects.
+              Whatever brings you here, these are some of the key ideas behind a
+              credible project.
             </p>
           </Reveal>
           <div className="cine-grid cine-grid-3">
@@ -314,12 +308,12 @@ export default function CinematicHome() {
       <section id="workshop" className="cine-panel scroll-mt-0">
         <div className="cine-panel-inner">
           <Reveal>
-            <p className="cine-kicker">Workshop</p>
-            <h2 className="cine-heading">Shared projects in the landscape</h2>
+            <p className="cine-kicker">Examples</p>
+            <h2 className="cine-heading">Where credits can come from</h2>
             <p className="cine-body">
-              Planting, mangrove restoration, wind power, and shared MSME work
-              each reduce carbon use in a practical way. The workshop shows how
-              those projects can be planned, measured, and reviewed.
+              Some projects store carbon in nature, while others prevent emissions
+              at the source. Whether a given project qualifies depends on the rules
+              of its crediting programme.
             </p>
           </Reveal>
           <div className="cine-grid cine-grid-4">
@@ -355,11 +349,9 @@ export default function CinematicHome() {
         <div className="cine-close-copy">
           <Reveal>
             <p className="cine-kicker">Register</p>
-            <h2 className="cine-heading">Leave a place at the table</h2>
+            <h2 className="cine-heading">Ready to take the next step?</h2>
             <p className="cine-lead">
-              Send your name, email, phone, employee ID, organisation, city,
-              and one question. The registration is saved first. Checkout
-              starts only after that save, and only when payment is configured.
+              Reserve your seat and start making sense of carbon credits.
             </p>
             <div className="cine-actions">
               <PressableLink href="#register" className="btn-cine">

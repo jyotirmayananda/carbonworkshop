@@ -1,12 +1,11 @@
 import { WORKSHOP } from "@/lib/workshop";
 
 const LINKS = [
-  { href: "#how-it-works", label: "How it works" },
   { href: "#reduce", label: "Reduce" },
+  { href: "#how-it-works", label: "How it works" },
   { href: "#audience", label: "Who it is for" },
   { href: "#workshop", label: "Workshop" },
   { href: "#register", label: "Register" },
-  { href: "#contact", label: "Contact" },
 ] as const;
 
 export default function SiteFooter() {
@@ -16,8 +15,7 @@ export default function SiteFooter() {
         <div>
           <p className="font-heading text-xl font-semibold">{WORKSHOP.name}</p>
           <p className="mt-3 max-w-md text-sm leading-6 text-muted">
-            A practical workshop that explains carbon credits, shared climate
-            projects, and the steps from a first question to registration.
+            Helping people understand carbon markets and act on climate change.
           </p>
         </div>
         <div>

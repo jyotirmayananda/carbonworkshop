@@ -21,58 +21,58 @@ const CLIPS: {
   {
     id: "hair",
     title: "Dry hair in sunlight",
-    copy: "A hair dryer uses electricity. Drying hair in sunlight uses less carbon.",
+    copy: "A hair dryer draws a lot of power in just a few minutes. Letting your hair dry naturally is gentler on it, too.",
     high: "Hair dryer on",
     low: "Sunlight instead",
   },
   {
     id: "transit",
     title: "Take public transport",
-    copy: "A private car trip uses more fuel. The same trip by bus or train uses less carbon.",
+    copy: "Driving alone burns fuel for a single passenger. Sharing a bus or train means fewer cars and cleaner air.",
     high: "Private car",
     low: "Public transport",
   },
   {
     id: "clothes",
     title: "Dry clothes in sunlight",
-    copy: "A clothes dryer uses electricity. A clothesline in sunlight uses less carbon.",
+    copy: "Tumble dryers are among the hungriest appliances at home. Hanging laundry outside is free and helps fabrics last longer.",
     high: "Dryer running",
     low: "Clothesline instead",
   },
   {
     id: "lights",
     title: "Switch lights off",
-    copy: "Lights left on in an empty room waste electricity. Switching them off uses less carbon.",
+    copy: "Lights left on in an empty room quietly add to your bill. Flicking the switch on your way out takes one second.",
     high: "Lights left on",
     low: "Lights switched off",
   },
   {
     id: "standby",
     title: "Switch off at the plug",
-    copy: "Devices on standby still draw power. Switching them off at the plug uses less carbon.",
+    copy: "Many devices keep sipping power even on standby. Unplugging them stops that hidden drain overnight.",
     high: "Standby glow",
     low: "Unplugged",
   },
   {
     id: "bottle",
     title: "Carry a refill bottle",
-    copy: "A single-use bottle is thrown away. A refill bottle can be used again and uses less carbon.",
+    copy: "Making and shipping disposable bottles creates emissions and litter. One refillable bottle can replace hundreds of them.",
     high: "Single-use bottle",
     low: "Refill bottle",
   },
   {
     id: "cooling",
     title: "Use fan and shade",
-    copy: "High air conditioning in a closed room uses more power. Using a fan and shade uses less carbon.",
+    copy: "Running the air conditioner on full puts a heavy load on the grid. A fan and shaded windows can keep you comfortable on milder days.",
     high: "High AC",
     low: "Fan and shade",
   },
   {
-    id: "short-trip",
-    title: "Walk or cycle short trips",
-    copy: "A short car hop uses fuel. Walking or cycling the same short distance uses less carbon.",
-    high: "Short car hop",
-    low: "Walk or cycle",
+    id: "cooking",
+    title: "Cover the pot while cooking",
+    copy: "An uncovered pot lets heat and steam escape. With a lid in place, your meal is ready sooner and needs less fuel.",
+    high: "Open pot",
+    low: "Lid on",
   },
 ];
 
@@ -491,46 +491,71 @@ const SceneArt = memo(function SceneArt({
     );
   }
 
+  const high = beat === "high";
   return (
     <svg viewBox="0 0 360 220" className="clip-svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
       <defs>
-        <linearGradient id={`${uid}-sky`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#a9d8f0" />
-          <stop offset="100%" stopColor="#eef6f4" />
+        <linearGradient id={`${uid}-wall`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={high ? "#f6e6dc" : "#e6f2ea"} />
+          <stop offset="100%" stopColor={high ? "#eed8cb" : "#d5e9dc"} />
+        </linearGradient>
+        <linearGradient id={`${uid}-pot`} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#c9d1d8" />
+          <stop offset="40%" stopColor="#eef1f4" />
+          <stop offset="100%" stopColor="#9aa5b0" />
         </linearGradient>
       </defs>
-      <rect width="360" height="220" fill={`url(#${uid}-sky)`} />
-      <rect y="132" width="360" height="88" fill="#8fbf6a" />
-      <rect y="156" width="360" height="28" fill="#e3e6e9" />
-      <rect y="184" width="360" height="36" fill="#7d858d" />
-      {beat === "high" ? (
-        <motion.g
-          animate={animate ? { x: [0, 32, 0] } : { x: 0 }}
-          transition={animate ? { duration: 2.1, repeat: Infinity } : { duration: 0 }}
-        >
-          <ellipse cx="128" cy="196" rx="58" ry="7" fill="rgba(0,0,0,0.28)" />
-          <path d="M68 176h108c8 0 14 6 16 14H60c2-8 4-14 8-14z" fill="#c45b3a" />
-          <path d="M88 152h62c8 0 14 8 18 18H78c4-10 6-18 10-18z" fill="#a94430" />
-          <path d="M96 156h24v14H92c1-6 2-12 4-14z" fill="#cfe6f2" />
-          <path d="M128 156h28c4 4 6 10 8 14h-36z" fill="#b9d7e6" />
-          <circle cx="92" cy="192" r="13" fill="#1c1c1c" />
-          <circle cx="92" cy="192" r="5" fill="#8d8d8d" />
-          <circle cx="164" cy="192" r="13" fill="#1c1c1c" />
-          <circle cx="164" cy="192" r="5" fill="#8d8d8d" />
-        </motion.g>
+      <rect width="360" height="220" fill={`url(#${uid}-wall)`} />
+      <g transform="translate(0 16)">
+        <rect x="70" y="52" width="70" height="5" rx="2" fill="#a98463" />
+        <rect x="80" y="30" width="16" height="22" rx="3" fill="#e0a458" />
+        <rect x="102" y="36" width="14" height="16" rx="3" fill="#6d8f86" />
+        <rect x="121" y="32" width="12" height="20" rx="3" fill="#c45b3a" />
+      </g>
+      <rect x="0" y="176" width="360" height="44" fill="#c9b8a6" />
+      <rect x="0" y="172" width="360" height="8" fill="#8f7d6c" />
+      <rect x="110" y="158" width="140" height="14" rx="4" fill="#3b424a" />
+      <circle cx="236" cy="165" r="3.5" fill="#c9d1d8" />
+      <path d="M140 158v-11h80v11" fill="none" stroke="#3b424a" strokeWidth="3" />
+      <motion.g
+        animate={animate ? { scaleY: [1, 1.25, 0.95, 1.15, 1] } : { scaleY: 1 }}
+        transition={animate ? { duration: 0.8, repeat: Infinity } : { duration: 0 }}
+        style={{ transformBox: "fill-box", transformOrigin: "bottom" }}
+      >
+        {(high ? [146, 163, 180, 197, 214] : [163, 180, 197]).map((x) => (
+          <path
+            key={x}
+            d={high ? `M${x - 7} 158q7-22 14 0z` : `M${x - 5} 158q5-11 10 0z`}
+            fill={high ? "#f08a24" : "#4a90d9"}
+          />
+        ))}
+      </motion.g>
+      <rect x="118" y="108" width="124" height="8" rx="4" fill="#4b535c" />
+      <path d="M132 100h96v38a8 8 0 0 1-8 8h-80a8 8 0 0 1-8-8z" fill={`url(#${uid}-pot)`} stroke="#8a96a3" strokeWidth="1.5" />
+      {high ? (
+        <>
+          <ellipse cx="180" cy="100" rx="48" ry="7" fill="#d9822b" stroke="#8a96a3" strokeWidth="1.5" />
+          {[156, 180, 204].map((x, i) => (
+            <motion.path
+              key={x}
+              d={`M${x} 90c-10-10 10-18 0-28s10-18 0-28`}
+              stroke="#8a96a3"
+              strokeWidth="4"
+              strokeLinecap="round"
+              fill="none"
+              animate={animate ? { y: [6, -12], opacity: [0.2, 0.9, 0] } : { y: 0, opacity: 0.7 }}
+              transition={animate ? { duration: 1.6, repeat: Infinity, delay: i * 0.4 } : { duration: 0 }}
+            />
+          ))}
+        </>
       ) : (
         <motion.g
-          animate={animate ? { x: [0, 22, 0] } : { x: 0 }}
-          transition={animate ? { duration: 1.8, repeat: Infinity } : { duration: 0 }}
+          animate={animate ? { y: [0, -2, 0, 0] } : { y: 0 }}
+          transition={animate ? { duration: 1.4, repeat: Infinity } : { duration: 0 }}
         >
-          <Person x={92} y={148} shirt="#6d8f86" />
-          <circle cx="188" cy="186" r="18" fill="none" stroke="#2a211c" strokeWidth="4" />
-          <circle cx="248" cy="186" r="18" fill="none" stroke="#2a211c" strokeWidth="4" />
-          <circle cx="188" cy="186" r="4" fill="#8d8d8d" />
-          <circle cx="248" cy="186" r="4" fill="#8d8d8d" />
-          <path d="M188 186h28l18-28h-22" stroke="#2f8a5f" strokeWidth="4" fill="none" />
-          <path d="M216 158h24" stroke="#2f6b54" strokeWidth="4" />
-          <path d="M206 186l-10-22" stroke="#2f8a5f" strokeWidth="4" />
+          <path d="M130 100q50-30 100 0z" fill="#b7c0c8" stroke="#8a96a3" strokeWidth="1.5" />
+          <rect x="128" y="98" width="104" height="5" rx="2.5" fill="#8a96a3" />
+          <rect x="171" y="77" width="18" height="9" rx="4" fill="#4b535c" />
         </motion.g>
       )}
     </svg>
@@ -641,10 +666,8 @@ export default function CarbonClips() {
           <p className="cine-kicker">Reduce</p>
           <h2 className="cine-heading">Everyday swaps that use less carbon</h2>
           <p className="cine-body">
-            These short scenes show a higher-carbon habit, then a lower-carbon
-            swap. A daily habit is not itself a carbon credit. The workshop
-            explains how a measured project can lead to a credit after an
-            independent check.
+            Small changes at home and on the road add up over time. These habits
+            are separate from carbon credits, but they are an easy place to start.
           </p>
           <div className="clip-voice" role="group" aria-label="Narration voice">
             {VOICE_OPTIONS.map((option) => (

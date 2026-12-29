@@ -7,7 +7,7 @@ export const WORKSHOP = {
   feeInr: 10000,
   dateNote: "Date and venue are confirmed after registration.",
   description:
-    "A practical Carbon Credit Workshop for businesses, communities, and participants who want clear carbon-credit knowledge.",
+    "Join the Carbon Credit Workshop to learn what carbon credits are, how they are created, and what makes them credible.",
 } as const;
 
 export function formatFee(amount: number | null = WORKSHOP.feeInr): string {

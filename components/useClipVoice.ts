@@ -10,7 +10,7 @@ export type ClipId =
   | "standby"
   | "bottle"
   | "cooling"
-  | "short-trip";
+  | "cooking";
 
 type VoiceId = "female" | "male";
 export type VoiceChoice = VoiceId | "off";
@@ -24,24 +24,24 @@ export const VOICE_OPTIONS: { id: VoiceChoice; label: string }[] = [
 // Seconds in each recording: [switch to the second scene, total length].
 const TIMINGS: Record<VoiceId, Record<ClipId, [number, number]>> = {
   female: {
-    hair: [2.58, 6.08],
-    transit: [2.75, 6.74],
-    clothes: [2.66, 6.34],
-    lights: [3.54, 6.44],
-    standby: [2.83, 6.33],
-    bottle: [2.46, 6.62],
-    cooling: [4.02, 7.38],
-    "short-trip": [2.31, 7.24],
+    hair: [3.76, 7.73],
+    transit: [3.38, 7.7],
+    clothes: [3.87, 8.5],
+    lights: [3.78, 7.34],
+    standby: [3.71, 7.36],
+    bottle: [4.69, 8.59],
+    cooling: [4.15, 9.14],
+    cooking: [3.04, 7.5],
   },
   male: {
-    hair: [2.91, 6.69],
-    transit: [3, 7.43],
-    clothes: [3, 7.03],
-    lights: [3.97, 7.27],
-    standby: [3.05, 6.91],
-    bottle: [2.76, 7.58],
-    cooling: [4.37, 8.14],
-    "short-trip": [2.47, 7.71],
+    hair: [4.14, 8.44],
+    transit: [3.61, 8.5],
+    clothes: [4.23, 9.34],
+    lights: [4.22, 8.11],
+    standby: [3.93, 7.54],
+    bottle: [4.86, 9.08],
+    cooling: [4.68, 10.07],
+    cooking: [3.19, 8.18],
   },
 };
 
@@ -174,7 +174,7 @@ export function useClipPlayer() {
           session.useAudio = false;
           session.lastTick = performance.now();
         };
-        audio.src = `/audio/clips/${choice}/${id}.mp3`;
+        audio.src = `/audio/clips-v2/${choice}/${id}.mp3`;
       }
       run(session);
     },

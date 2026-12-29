@@ -4,7 +4,7 @@ import { useEffect, useId, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import RegisterForm from "@/components/RegisterForm";
 import { useRegister } from "@/components/RegisterProvider";
-import { formatFee, WORKSHOP } from "@/lib/workshop";
+import { formatFee } from "@/lib/workshop";
 
 export default function RegisterPopup() {
   const { open, closeRegister } = useRegister();
@@ -102,8 +102,8 @@ export default function RegisterPopup() {
                   Join the workshop
                 </h2>
                 <p className="mt-3 text-sm leading-6 text-muted">
-                  Share your details and one question. The form is saved first.
-                  Checkout starts only after that save.
+                  Your registration is saved
+                  first, and then payment checkout opens.
                 </p>
                 <div className="mt-4 rounded-lg border border-line bg-white px-4 py-3">
                   <p className="text-xs uppercase tracking-[0.16em] text-muted">
@@ -116,15 +116,11 @@ export default function RegisterPopup() {
                 <ul className="mt-5 hidden space-y-3 text-sm leading-6 text-muted lg:block">
                   <li className="flex gap-3">
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                    Saved registration before any checkout step.
+                    Keep your registration ID for reference.
                   </li>
                   <li className="flex gap-3">
                     <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                    {WORKSHOP.dateNote}
-                  </li>
-                  <li className="flex gap-3">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                    Bring one question about credits, a cluster, or a local project.
+                    The date and venue are confirmed after registration.
                   </li>
                 </ul>
               </aside>

@@ -8,10 +8,10 @@ import { usePrefersReducedMotion } from "@/components/usePrefersReducedMotion";
 import { WORKSHOP } from "@/lib/workshop";
 
 const LINKS = [
-  { href: "#workshop", label: "Workshop" },
-  { href: "#how-it-works", label: "How it works" },
   { href: "#reduce", label: "Reduce" },
-  { href: "#register", label: "Register" },
+  { href: "#how-it-works", label: "How it works" },
+  { href: "#audience", label: "Who it is for" },
+  { href: "#workshop", label: "Workshop" },
 ] as const;
 
 function subscribeScroll(onStoreChange: () => void) {
