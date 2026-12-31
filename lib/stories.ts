@@ -153,3 +153,17 @@ export const STORIES: Story[] = [
 export function getStory(id: StoryId): Story {
   return STORIES.find((story) => story.id === id)!;
 }
+
+export function isStoryId(value: string): value is StoryId {
+  return STORIES.some((story) => story.id === value);
+}
+
+export function storySharePath(id: StoryId) {
+  return `/#story-${id}`;
+}
+
+export type StoryViewCounts = Record<StoryId, number>;
+
+export function emptyStoryViews(): StoryViewCounts {
+  return Object.fromEntries(STORIES.map((story) => [story.id, 0])) as StoryViewCounts;
+}

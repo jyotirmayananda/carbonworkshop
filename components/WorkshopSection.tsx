@@ -45,8 +45,8 @@ export default function WorkshopSection() {
             <TiltCard className="h-full photo-frame" strength={0.7}>
               <div className="image-zoom relative h-56 lg:h-full">
                 <Image
-                  src="/images/forest.jpg"
-                  alt="Misty forest representing shared climate projects"
+                  src="/images/simlipal-forest.jpg"
+                  alt="Tall trees in the forest near Chahala, Simlipal, Odisha"
                   fill
                   sizes="(max-width: 1024px) 100vw, 48vw"
                   className="object-cover"
@@ -59,8 +59,8 @@ export default function WorkshopSection() {
               <TiltCard strength={0.7}>
                 <div className="image-zoom relative h-40 lg:h-full">
                   <Image
-                    src="/images/mangroves.jpg"
-                    alt="Mangrove roots reflected in still water"
+                    src="/images/bhitarkanika-mangroves.jpg"
+                    alt="Mangrove trees along the water in Bhitarkanika, Odisha"
                     fill
                     sizes="(max-width: 1024px) 50vw, 24vw"
                     className="object-cover"
@@ -72,8 +72,8 @@ export default function WorkshopSection() {
               <TiltCard strength={0.7}>
                 <div className="image-zoom relative h-40 lg:h-full">
                   <Image
-                    src="/images/wind-field.jpg"
-                    alt="Wind turbines on rolling green hills"
+                    src="/images/deomali-hills.jpg"
+                    alt="Green slopes and ridges of Deomali in Koraput district, Odisha"
                     fill
                     sizes="(max-width: 1024px) 50vw, 24vw"
                     className="object-cover"

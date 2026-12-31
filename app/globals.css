@@ -359,6 +359,7 @@ body {
   background: #ffffff;
   box-shadow: var(--shadow-soft);
   padding: 0.85rem 0.85rem 1.15rem;
+  scroll-margin-top: 6rem;
 }
 
 .clip-stage {
@@ -519,6 +520,32 @@ body {
   margin-top: 0.25rem;
 }
 
+.clip-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+}
+
+.clip-watches {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.clip-share {
+  cursor: pointer;
+}
+
+.clip-share-note {
+  margin: 0.4rem 0 0;
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
 .cine-card {
   height: 100%;
   border: 1px solid var(--line);
@@ -655,6 +682,12 @@ body {
 
 .cine-footer-link:hover {
   color: var(--accent);
+}
+
+.cine-credits a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 @media (min-width: 768px) {

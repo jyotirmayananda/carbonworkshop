@@ -1,13 +1,22 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Reveal from "@/components/Reveal";
 import {
   useClipPlayer,
   VOICE_OPTIONS,
   type ClipPlayback,
 } from "@/components/useClipVoice";
-import { STORIES, storyPoster, storyVideo, type Story, type StoryId } from "@/lib/stories";
+import {
+  isStoryId,
+  STORIES,
+  storyPoster,
+  storySharePath,
+  storyVideo,
+  type Story,
+  type StoryId,
+  type StoryViewCounts,
+} from "@/lib/stories";
 
 const ICONS = {
   play: <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor" />,
@@ -34,25 +43,39 @@ function formatDuration(seconds: number) {
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
 }
 
+function formatWatches(count: number) {
+  return count === 1 ? "1 watch" : `${count} watches`;
+}
+
+function watchKey(id: StoryId) {
+  return `story-watch:${id}`;
+}
+
 function ClipCard({
   story,
   index,
   playback,
+  watches,
   onToggle,
   onPause,
+  onWatched,
 }: {
   story: Story;
   index: number;
   playback: ClipPlayback | null;
+  watches: number;
   onToggle: (id: StoryId, video: HTMLVideoElement) => void;
   onPause: () => void;
+  onWatched: (id: StoryId) => void;
 }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [shareNote, setShareNote] = useState("");
   const status = playback?.status ?? "idle";
   const playing = status === "playing";
   const action = playing ? "Pause" : status === "ended" ? "Replay" : "Play";
   const transcriptId = `story-${story.id}-transcript`;
+  const watchedSeconds = playback ? playback.progress * story.duration : 0;
 
   useEffect(() => {
     const node = stageRef.current;
@@ -64,9 +87,52 @@ function ClipCard({
     return () => observer.disconnect();
   }, [playing, onPause]);
 
+  useEffect(() => {
+    if (watchedSeconds < 3 || sessionStorage.getItem(watchKey(story.id))) return;
+    sessionStorage.setItem(watchKey(story.id), "1");
+    onWatched(story.id);
+  }, [onWatched, story.id, watchedSeconds]);
+
+  async function shareStory() {
+    const url = `${window.location.origin}${storySharePath(story.id)}`;
+    const canNativeShare =
+      typeof navigator.share === "function" &&
+      window.matchMedia("(pointer: coarse)").matches;
+    if (canNativeShare) {
+      try {
+        await navigator.share({
+          title: story.title,
+          text: story.summary,
+          url,
+        });
+        setShareNote("Shared");
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setShareNote("Link copied");
+      return;
+    } catch {
+      // Some browsers block the clipboard API, so copy from a temporary field.
+    }
+    const field = document.createElement("textarea");
+    field.value = url;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.left = "-9999px";
+    document.body.appendChild(field);
+    field.select();
+    const copied = document.execCommand("copy");
+    field.remove();
+    setShareNote(copied ? "Link copied" : "Copy the address bar to share");
+  }
+
   return (
     <Reveal delay={index * 60}>
-      <article className="clip-card">
+      <article id={`story-${story.id}`} className="clip-card">
         <div ref={stageRef} className="clip-stage">
           <video
             ref={videoRef}
@@ -112,6 +178,21 @@ function ClipCard({
         </div>
         <h3 className="cine-card-title">{story.title}</h3>
         <p className="cine-card-copy">{story.summary}</p>
+        <div className="clip-meta">
+          <p className="clip-watches">{formatWatches(watches)}</p>
+          <button
+            type="button"
+            className="btn-cine-ghost btn-compact clip-share"
+            onClick={() => void shareStory()}
+          >
+            Share
+          </button>
+        </div>
+        {shareNote ? (
+          <p className="clip-share-note" role="status">
+            {shareNote}
+          </p>
+        ) : null}
         <p id={transcriptId} hidden>
           {story.captions.map((caption) => caption.text).join(" ")}
         </p>
@@ -120,8 +201,65 @@ function ClipCard({
   );
 }
 
-export default function CarbonClips() {
+export default function CarbonClips({
+  initialViews,
+}: {
+  initialViews: StoryViewCounts;
+}) {
   const { voice, playback, toggle, pause, chooseVoice } = useClipPlayer();
+  const [views, setViews] = useState<StoryViewCounts>(initialViews);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/stories/views")
+      .then((response) => response.json())
+      .then((payload: { ok?: boolean; views?: StoryViewCounts }) => {
+        if (!cancelled && payload.ok && payload.views) setViews(payload.views);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    const openSharedStory = () => {
+      const id = window.location.hash.replace(/^#story-/, "");
+      if (!isStoryId(id)) return;
+      document.getElementById(`story-${id}`)?.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+    };
+    openSharedStory();
+    const retry = window.setTimeout(openSharedStory, 400);
+    window.addEventListener("hashchange", openSharedStory);
+    return () => {
+      window.clearTimeout(retry);
+      window.removeEventListener("hashchange", openSharedStory);
+    };
+  }, []);
+
+  const recordWatch = useCallback(async (id: StoryId) => {
+    setViews((current) => ({ ...current, [id]: current[id] + 1 }));
+    try {
+      const response = await fetch("/api/stories/views", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id }),
+      });
+      const payload = (await response.json()) as {
+        ok?: boolean;
+        views?: number;
+      };
+      if (payload.ok && typeof payload.views === "number") {
+        setViews((current) => ({ ...current, [id]: payload.views! }));
+      }
+    } catch {
+      setViews((current) => ({ ...current, [id]: Math.max(0, current[id] - 1) }));
+      sessionStorage.removeItem(watchKey(id));
+    }
+  }, []);
 
   return (
     <section id="reduce" className="cine-panel scroll-mt-0">
@@ -157,8 +295,10 @@ export default function CarbonClips() {
               story={story}
               index={index}
               playback={playback?.id === story.id ? playback : null}
+              watches={views[story.id]}
               onToggle={toggle}
               onPause={pause}
+              onWatched={recordWatch}
             />
           ))}
         </div>

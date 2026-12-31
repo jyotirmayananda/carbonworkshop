@@ -45,9 +45,24 @@ export default function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-line">
-        <p className="container-site py-5 text-xs text-muted">
-          © 2026 {WORKSHOP.name}. All rights reserved.
-        </p>
+        <div className="container-site py-5">
+          <p className="text-xs text-muted">
+            © 2026 {WORKSHOP.name}. All rights reserved.
+          </p>
+          <p className="cine-credits mt-3 text-xs leading-5 text-muted">
+            Odisha photographs, resized for this site: Deomali hills by BubunTalk,{" "}
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+            ; Deomali hilltop view by Shubsclicks,{" "}
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+            ; Deomali ridges by Akashpandey91,{" "}
+            <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>
+            ; Gudguda forest by Mousumi Choudhury, Simlipal forest by Toni Wöhrl,
+            Palpala river by Byomakesh07, Bhitarkanika mangroves by Smitha G S, and
+            Bhubaneswar solar panels by Saswat222, each CC BY-SA; Baitarani hydro
+            project by the Government of Odisha, CC BY 4.0. Sources are on{" "}
+            <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>.
+          </p>
+        </div>
       </div>
     </footer>
   );

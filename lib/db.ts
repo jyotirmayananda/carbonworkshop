@@ -2,6 +2,11 @@ import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import {
+  emptyStoryViews,
+  type StoryId,
+  type StoryViewCounts,
+} from "@/lib/stories";
 import { createRegistrationId, type RegistrationInput } from "@/lib/validate";
 import { feePaise } from "@/lib/workshop";
 
@@ -63,6 +68,10 @@ function getSqlite(): DatabaseSync {
       on workshop_registrations (email);
     create index if not exists workshop_registrations_status_idx
       on workshop_registrations (status);
+    create table if not exists story_views (
+      story_id text primary key,
+      views integer not null default 0
+    );
   `);
   const columns = sqlite
     .prepare("pragma table_info(workshop_registrations)")
@@ -233,6 +242,50 @@ export async function markPaymentUnconfigured(
         where registration_id = ?`,
     )
     .run(registrationId);
+}
+
+export async function listStoryViews(): Promise<StoryViewCounts> {
+  const counts = emptyStoryViews();
+
+  if (hasSupabaseConfig()) {
+    const { data, error } = await getSupabaseAdmin()
+      .from("story_views")
+      .select("story_id, views");
+    if (error) throw new Error(error.message);
+    for (const row of data ?? []) {
+      if (row.story_id in counts) {
+        counts[row.story_id as StoryId] = Number(row.views) || 0;
+      }
+    }
+    return counts;
+  }
+
+  const rows = getSqlite()
+    .prepare("select story_id, views from story_views")
+    .all() as { story_id: string; views: number }[];
+  for (const row of rows) {
+    if (row.story_id in counts) counts[row.story_id as StoryId] = row.views;
+  }
+  return counts;
+}
+
+export async function recordStoryView(id: StoryId): Promise<number> {
+  if (hasSupabaseConfig()) {
+    const { data, error } = await getSupabaseAdmin().rpc("increment_story_view", {
+      p_story_id: id,
+    });
+    if (error) throw new Error(error.message);
+    return Number(data) || 0;
+  }
+
+  const row = getSqlite()
+    .prepare(
+      `insert into story_views (story_id, views) values (?, 1)
+         on conflict(story_id) do update set views = views + 1
+       returning views`,
+    )
+    .get(id) as { views: number };
+  return row.views;
 }
 
 export function sqlitePathForTests(): string {

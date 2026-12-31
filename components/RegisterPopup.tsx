@@ -4,7 +4,7 @@ import { useEffect, useId, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import RegisterForm from "@/components/RegisterForm";
 import { useRegister } from "@/components/RegisterProvider";
-import { formatFee } from "@/lib/workshop";
+import { formatFee, formatFeeBreakdown } from "@/lib/workshop";
 
 export default function RegisterPopup() {
   const { open, closeRegister } = useRegister();
@@ -112,6 +112,7 @@ export default function RegisterPopup() {
                   <p className="mt-1 font-heading text-xl font-semibold">
                     {formatFee()}
                   </p>
+                  <p className="mt-1 text-sm text-muted">{formatFeeBreakdown()}</p>
                 </div>
                 <ul className="mt-5 hidden space-y-3 text-sm leading-6 text-muted lg:block">
                   <li className="flex gap-3">

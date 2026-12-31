@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { PressableLink } from "@/components/Pressable";
-import { formatFee, WORKSHOP } from "@/lib/workshop";
+import { formatFee, formatFeeBreakdown, WORKSHOP } from "@/lib/workshop";
 
 const STEPS = [
   {
@@ -39,27 +39,27 @@ const AUDIENCE = [
 
 const PROJECTS = [
   {
-    title: "Planting",
-    image: "/images/community-planting.jpg",
-    alt: "Hands holding a young plant in soil",
+    title: "Forests",
+    image: "/images/simlipal-forest.jpg",
+    alt: "Tall trees in the forest near Chahala, Simlipal, Odisha",
     copy: "New plants store carbon as they grow.",
   },
   {
     title: "Mangroves",
-    image: "/images/mangroves.jpg",
-    alt: "Mangrove roots reflected in still water",
+    image: "/images/bhitarkanika-mangroves.jpg",
+    alt: "Mangrove trees along the water in Bhitarkanika, Odisha",
     copy: "Coastal restoration protects land and stores carbon.",
   },
   {
-    title: "Wind power",
-    image: "/images/wind-field.jpg",
-    alt: "Wind turbines on rolling green hills",
+    title: "Small hydro",
+    image: "/images/baitarani-hydro.jpg",
+    alt: "Small hydro project on the Baitarani river at Singhanali, Kendujhar, Odisha",
     copy: "Cleaner power reduces fossil-fuel use.",
   },
   {
     title: "Shared projects",
-    image: "/images/wind-hills.jpg",
-    alt: "Wind turbines at sunrise over farmland",
+    image: "/images/deomali-hills.jpg",
+    alt: "Green slopes and ridges of Deomali in Koraput district, Odisha",
     copy: "A cluster of firms can share one measured project.",
   },
 ] as const;
@@ -99,6 +99,7 @@ export default function HeroSection() {
             <div>
               <p className="room-kicker">Workshop fee</p>
               <p className="room-fact-value">{formatFee()}</p>
+              <p className="room-fact-copy">{formatFeeBreakdown()}</p>
             </div>
             <div>
               <p className="room-kicker">Date and venue</p>

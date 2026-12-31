@@ -4,7 +4,7 @@ import { useEffect, useId, useRef } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { PressableLink } from "@/components/Pressable";
-import { formatFee, WORKSHOP } from "@/lib/workshop";
+import { formatFee, formatFeeBreakdown, WORKSHOP } from "@/lib/workshop";
 
 type WorkshopPopupProps = {
   open: boolean;
@@ -128,8 +128,8 @@ export default function WorkshopPopup({ open, onClose }: WorkshopPopupProps) {
 
                 <div className="image-zoom relative h-48 overflow-hidden">
                   <Image
-                    src="/images/mangroves.jpg"
-                    alt="Mangrove roots reflected in still water"
+                    src="/images/bhitarkanika-mangroves.jpg"
+                    alt="Mangrove trees along the water in Bhitarkanika, Odisha"
                     fill
                     sizes="(max-width: 768px) 100vw, 40vw"
                     className="object-cover"
@@ -142,6 +142,9 @@ export default function WorkshopPopup({ open, onClose }: WorkshopPopupProps) {
                   </p>
                   <p className="mt-3 font-heading text-3xl font-semibold">
                     {formatFee()}
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-white/85">
+                    {formatFeeBreakdown()}
                   </p>
                   <p className="mt-3 text-sm leading-6 text-white/85">
                     After you send the form, the registration is saved first. Payment
@@ -158,8 +161,8 @@ export default function WorkshopPopup({ open, onClose }: WorkshopPopupProps) {
 
                 <div className="image-zoom relative h-48 overflow-hidden">
                   <Image
-                    src="/images/wind-field.jpg"
-                    alt="Wind turbines on rolling green hills"
+                    src="/images/deomali-hills.jpg"
+                    alt="Green slopes and ridges of Deomali in Koraput district, Odisha"
                     fill
                     sizes="(max-width: 768px) 100vw, 40vw"
                     className="object-cover"

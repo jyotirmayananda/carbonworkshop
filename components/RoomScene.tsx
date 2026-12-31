@@ -5,10 +5,10 @@ import Image from "next/image";
 import * as THREE from "three";
 
 const PHOTOS = [
-  { src: "/images/community-planting.jpg", x: 4.86, z: 2.4 },
-  { src: "/images/mangroves.jpg", x: 4.86, z: 0.7 },
-  { src: "/images/wind-field.jpg", x: 4.86, z: -1.0 },
-  { src: "/images/wind-hills.jpg", x: 4.86, z: -2.7 },
+  { src: "/images/simlipal-forest.jpg", x: 4.86, z: 2.4 },
+  { src: "/images/bhitarkanika-mangroves.jpg", x: 4.86, z: 0.7 },
+  { src: "/images/baitarani-hydro.jpg", x: 4.86, z: -1.0 },
+  { src: "/images/deomali-hills.jpg", x: 4.86, z: -2.7 },
 ] as const;
 
 function canUseWebGL(): boolean {
@@ -308,7 +308,7 @@ export default function RoomScene() {
       scene.add(piece);
     }
 
-    loader.load("/images/hero-landscape.jpg", (texture) => {
+    loader.load("/images/deomali-hills.jpg", (texture) => {
       texture.colorSpace = THREE.SRGBColorSpace;
       fitCover(texture, viewW, viewH);
       frames.push(texture);
@@ -506,7 +506,7 @@ export default function RoomScene() {
     <div className="room-scene" aria-hidden="true">
       <div ref={fallbackRef} className="room-fallback">
         <Image
-          src="/images/hero-landscape.jpg"
+          src="/images/deomali-hills.jpg"
           alt=""
           fill
           preload

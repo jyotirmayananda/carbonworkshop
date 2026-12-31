@@ -6,7 +6,8 @@ import CarbonClips from "@/components/CarbonClips";
 import { PressableLink } from "@/components/Pressable";
 import Reveal from "@/components/Reveal";
 import { usePrefersReducedMotion } from "@/components/usePrefersReducedMotion";
-import { formatFee, WORKSHOP } from "@/lib/workshop";
+import type { StoryViewCounts } from "@/lib/stories";
+import { formatFee, formatFeeBreakdown, WORKSHOP } from "@/lib/workshop";
 
 const STEPS = [
   {
@@ -43,27 +44,27 @@ const AUDIENCE = [
 
 const PROJECTS = [
   {
-    title: "Tree planting",
-    image: "/images/community-planting.jpg",
-    alt: "Hands planting a young seedling in soil in daylight",
+    title: "Forests",
+    image: "/images/simlipal-forest.jpg",
+    alt: "Tall trees in the forest near Chahala, Simlipal, Odisha",
     copy: "Growing trees absorb carbon dioxide and store it in wood, roots, and soil.",
   },
   {
     title: "Mangroves",
-    image: "/images/mangroves.jpg",
-    alt: "Mangrove forest and turquoise water in daylight",
+    image: "/images/bhitarkanika-mangroves.jpg",
+    alt: "Mangrove trees along the water in Bhitarkanika, Odisha",
     copy: "Restored coastal forests lock carbon into waterlogged ground and shelter shorelines.",
   },
   {
-    title: "Wind power",
-    image: "/images/wind-field.jpg",
-    alt: "Wind turbines on open land under a blue sky",
-    copy: "Turbines supply electricity that can displace power from fossil fuels.",
+    title: "Small hydro",
+    image: "/images/baitarani-hydro.jpg",
+    alt: "Small hydro project on the Baitarani river at Singhanali, Kendujhar, Odisha",
+    copy: "Flowing water can supply electricity that displaces power from fossil fuels.",
   },
   {
     title: "Solar power",
-    image: "/images/solar-field.jpg",
-    alt: "Solar panels on a grassy field under a clear blue sky",
+    image: "/images/bhubaneswar-solar-panels.jpg",
+    alt: "Solar panels on a building at an energy park in Bhubaneswar, Odisha",
     copy: "Panels turn sunlight into electricity without burning fuel.",
   },
 ] as const;
@@ -79,10 +80,12 @@ function PhotoFill({
   src,
   alt,
   preload = false,
+  imageClassName = "object-cover",
 }: {
   src: string;
   alt: string;
   preload?: boolean;
+  imageClassName?: string;
 }) {
   const reduceMotion = usePrefersReducedMotion();
 
@@ -108,7 +111,7 @@ function PhotoFill({
           fill
           preload={preload}
           sizes="100vw"
-          className="object-cover"
+          className={imageClassName}
         />
       </motion.div>
     </div>
@@ -125,15 +128,19 @@ const HERO_ITEM = {
   show: { opacity: 1, y: 0 },
 };
 
-export default function CinematicHome() {
+export default function CinematicHome({
+  storyViews,
+}: {
+  storyViews: StoryViewCounts;
+}) {
   const reduceMotion = usePrefersReducedMotion();
 
   return (
     <div>
       <section id="home" className="cine-hero scroll-mt-0">
         <PhotoFill
-          src="/images/hero-valley.jpg"
-          alt="Sunlit green alpine valley with forest and mountains under a blue sky"
+          src="/images/deomali-hills.jpg"
+          alt="Green slopes and ridges of Deomali in Koraput district, Odisha"
           preload
         />
         <div className="cine-shade" />
@@ -174,6 +181,7 @@ export default function CinematicHome() {
             <div>
               <p className="cine-kicker">Workshop fee</p>
               <p className="cine-fact-value">{formatFee()}</p>
+              <p className="cine-fact-copy">{formatFeeBreakdown()}</p>
             </div>
             <div>
               <p className="cine-kicker">Date and venue</p>
@@ -191,8 +199,8 @@ export default function CinematicHome() {
 
       <section id="climate" className="cine-chapter scroll-mt-0">
         <PhotoFill
-          src="/images/forest.jpg"
-          alt="Sunlit green forest in daylight"
+          src="/images/gudguda-forest.jpg"
+          alt="Sunlit forest at Gudguda in Sambalpur district, Odisha"
         />
         <div className="cine-shade" />
         <div className="cine-chapter-copy">
@@ -212,8 +220,8 @@ export default function CinematicHome() {
           <Reveal>
             <div className="cine-photo">
               <Image
-                src="/images/river.jpg"
-                alt="Sunlit river flowing through a green forest"
+                src="/images/palpala-river.jpg"
+                alt="Palpala river flowing through forest near Lulung in Simlipal, Odisha"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover"
@@ -232,12 +240,12 @@ export default function CinematicHome() {
         </div>
       </section>
 
-      <CarbonClips />
+      <CarbonClips initialViews={storyViews} />
 
       <section className="cine-chapter scroll-mt-0">
         <PhotoFill
-          src="/images/green-hills.jpg"
-          alt="Rolling green hills under a bright daytime sky"
+          src="/images/koraput-deomali-view.jpg"
+          alt="View from the Deomali hilltop across the Koraput hills, Odisha"
         />
         <div className="cine-shade" />
         <div className="cine-chapter-copy">
@@ -342,8 +350,9 @@ export default function CinematicHome() {
 
       <section id="register" className="cine-close scroll-mt-0">
         <PhotoFill
-          src="/images/wind-hills.jpg"
-          alt="Wind turbines on a green hillside under a bright sky"
+          src="/images/deomali-ridges.jpg"
+          alt="Ridges of Deomali and the Koraput hills under a clear blue sky"
+          imageClassName="object-cover object-[center_35%]"
         />
         <div className="cine-shade" />
         <div className="cine-close-copy">

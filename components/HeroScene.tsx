@@ -283,8 +283,8 @@ export default function HeroScene() {
     <div className="climate-scene relative h-full min-h-[22rem] overflow-hidden lg:min-h-[calc(100vh-4.6rem)]">
       <div ref={fallbackRef} className="hero-fallback absolute inset-0">
         <Image
-          src="/images/hero-landscape.jpg"
-          alt="Green highland landscape with mist and a winding road"
+          src="/images/deomali-hills.jpg"
+          alt="Green slopes and ridges of Deomali in Koraput district, Odisha"
           fill
           preload
           sizes="(max-width: 1024px) 100vw, 50vw"
